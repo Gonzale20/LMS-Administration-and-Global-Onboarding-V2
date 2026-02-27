@@ -1,1 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LMS & ID Alignment — 2026 MBO Cascade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .fade-in { animation: fadeIn .25s ease-out; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to {opacity:1; transform: translateY(0);} }
+    .tab-active { border-bottom: 2px solid #f97316; color:#f97316; font-weight:600; background:#fff7ed; }
+    .tab-inactive { color:#64748b; }
+    .tab-inactive:hover { color:#0f172a; background:#f8fafc; }
+    .card-hover:hover { transform: translateY(-1px); box-shadow: 0 10px 18px -12px rgba(0,0,0,.25); }
+    .pill { border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.08); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.55); }
+    .tour-highlight { outline: 3px solid rgba(249,115,22,0.65); outline-offset: 6px; border-radius: 14px; }
+    .pulse-dot { position: relative; width: 10px; height: 10px; border-radius: 9999px; background: rgb(249,115,22); }
+    .pulse-dot::after { content:""; position:absolute; inset:-6px; border-radius:9999px; border: 2px solid rgba(249,115,22,0.55); animation: pulse 1.5s ease-out infinite; }
+    @keyframes pulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
 
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-orange-600 text-white p-2.5 rounded-xl shadow-sm">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold leading-tight">2026 MBO Cascade — Operating Model</h1>
+            <p class="text-xs sm:text-sm text-slate-500" id="hdrSubline">
+              Alignment Overview • SABA LMS • Jira • Content Production (Articulate / Canva / Synthesia)
+            </p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              <span class="font-semibold text-slate-600">Prepared for:</span> L&amp;D Leadership &nbsp;•&nbsp;
+              <span class="font-semibold text-slate-600">Prepared by:</span> <span id="hdrPreparedBy">Jorge A. Gonzalez</span> &nbsp;•&nbsp;
+              <span class="font-semibold text-slate-600">Date:</span> <span id="hdrDate">—</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50" onclick="window.print()">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / PDF
+          </button>
+          <button id="btnTour" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-orange-200 bg-orange-50 text-sm font-semibold text-orange-700 hover:bg-orange-100">
+            <span id="tourPulse" class="hidden pulse-dot"></span>
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Guided Review
+          </button>
+          <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Planning / Alignment Phase
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <section id="hero" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">2026 MBO Cascade — Jorge A. Gonzalez</h2>
+          <p class="text-slate-200 leading-relaxed mb-4">
+            Finalized 4-MBO structure aligned to Kim's pillars. Split: <span class="text-orange-300 font-semibold">50 / 20 / 20 / 10</span>. 
+            All KPIs, scope boundaries, and partial achievement thresholds are defined and measurable via Jira.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold">Scope &amp; Boundaries</span>
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold">KPIs + Data Sources</span>
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold">Jira Service Desk Standards</span>
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold">Q1–Q4 Roadmap</span>
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold">SLA Protection Clauses</span>
+          </div>
+          <div class="mt-4 text-xs text-slate-300">
+            <span class="font-semibold text-orange-200">Storage note:</span>
+            drafts save locally in the browser; export JSON/CSV to persist beyond site-data clears.
+          </div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold">Focus Allocation</h3>
+            <i data-lucide="pie-chart" class="w-5 h-5 text-orange-300"></i>
+          </div>
+          <div class="space-y-3 text-sm" id="heroAllocations"></div>
+          <p class="mt-4 text-xs text-slate-300" id="heroNote"></p>
+        </div>
+      </div>
+      <i data-lucide="bar-chart-3" class="absolute -bottom-10 -right-10 w-72 h-72 text-slate-800 opacity-50"></i>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="border-b border-slate-200 px-4 sm:px-6">
+        <nav class="flex flex-wrap gap-2 -mb-px">
+          <button id="tab-summary" class="tab-active px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('summary')">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Executive Summary
+          </button>
+          <button id="tab-worksheet" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('worksheet')">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> MBO Worksheet
+          </button>
+          <button id="tab-cascade" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('cascade')">
+            <i data-lucide="git-merge" class="w-4 h-4"></i> Cascade Map
+          </button>
+          <button id="tab-kpis" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('kpis')">
+            <i data-lucide="gauge" class="w-4 h-4"></i> KPI Targets
+          </button>
+          <button id="tab-jira" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('jira')">
+            <i data-lucide="ticket" class="w-4 h-4"></i> Jira Readiness
+          </button>
+          <button id="tab-roadmap" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('roadmap')">
+            <i data-lucide="calendar-range" class="w-4 h-4"></i> Roadmap
+          </button>
+          <button id="tab-questions" class="tab-inactive px-4 py-3 rounded-t-xl text-sm inline-flex items-center gap-2" onclick="switchTab('questions')">
+            <i data-lucide="help-circle" class="w-4 h-4"></i> Alignment Items
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 sm:p-6">
+
+        <!-- TAB: Executive Summary -->
+        <div id="content-summary" class="fade-in space-y-6">
+          <div id="tourBanner" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-5">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-orange-700 uppercase">Suggested</div>
+                <div class="text-lg font-bold text-slate-900 mt-1">Take the Guided Review</div>
+                <div class="text-sm text-slate-700 mt-1">Step-by-step walkthrough of each tab — useful before your meeting with Kim.</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="px-3 py-2 rounded-lg bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700" onclick="startTour(true)">Start</button>
+                <button class="px-3 py-2 rounded-lg border border-orange-200 bg-white text-sm font-semibold hover:bg-orange-100" onclick="dismissTourBanner()">Not now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Business Outcomes (by Objective)</h3>
+              <p class="text-sm text-slate-500">Top 3 weighted MBOs. Click a card for KPIs and timing details.</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">Interactive</span>
+          </div>
+          <div id="outcomesGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+          <div id="scopeBlock" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB: MBO Worksheet -->
+        <div id="content-worksheet" class="hidden fade-in space-y-6">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold">Profiles (Multi-Employee Drafts)</h3>
+                <p class="text-sm text-slate-500">Save drafts for multiple employees locally. Export JSON/CSV to persist.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 items-center">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-500 uppercase">Active Profile</span>
+                  <select id="profileSelect" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold bg-white"></select>
+                </div>
+                <button id="btnNewProfile" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i> New
+                </button>
+                <button id="btnDuplicateProfile" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">
+                  <i data-lucide="copy" class="w-4 h-4"></i> Duplicate
+                </button>
+                <button id="btnDeleteProfile" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-sm font-semibold text-red-700 hover:bg-red-100">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i> Delete
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold">MBO Individual Objective Worksheet (Draft)</h3>
+              <p class="text-sm text-slate-500">4 objectives • weights total 100% • quarterly monitoring • end-of-year scoring</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnSave" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">
+                <i data-lucide="save" class="w-4 h-4"></i> Save
+              </button>
+              <button id="btnExportJSON" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">
+                <i data-lucide="download" class="w-4 h-4"></i> Export JSON
+              </button>
+              <button id="btnExportCSV" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">
+                <i data-lucide="table" class="w-4 h-4"></i> Export CSV
+              </button>
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i> Import JSON
+                <input id="importFile" type="file" accept="application/json" class="hidden" />
+              </label>
+              <button id="btnReset" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-red-200 bg-red-50 text-sm font-semibold text-red-700 hover:bg-red-100">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-slate-900">Configuration (Per Profile)</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700">Labels are editable</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-xs font-bold text-slate-500 uppercase">Service Desk Tool</div>
+                <div class="mt-2 flex items-center gap-2">
+                  <select data-bind="settings.serviceDesk" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold bg-white">
+                    <option value="Jira">Jira</option>
+                    <option value="Zendesk">Zendesk</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input data-bind="settings.serviceDeskOther" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" placeholder="If Other, enter name (optional)" />
+                </div>
+                <div class="text-xs text-slate-500 mt-2">Primary system of record for MBO 1 SLA tracking. Confirm with Kim — Jira recommended for automation and dashboards.</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-xs font-bold text-slate-500 uppercase">Category Labels (Editable)</div>
+                <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Category A</label>
+                    <input data-bind="categoryConfig.OPS" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Category B</label>
+                    <input data-bind="categoryConfig.ID" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Category C</label>
+                    <input data-bind="categoryConfig.ONB" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Category D</label>
+                    <input data-bind="categoryConfig.GOV" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                  </div>
+                </div>
+                <div class="text-xs text-slate-500 mt-2">These labels drive Business Outcomes, Cascade Map, and Focus Allocation bars.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-slate-900">Employee Information</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">Editable • autosave enabled</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Employee Name</label>
+                <input data-bind="emp.name" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Employee Title</label>
+                <input data-bind="emp.title" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Employee Number</label>
+                <input data-bind="emp.id" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Manager/Supervisor</label>
+                <input data-bind="emp.manager" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Division</label>
+                <input data-bind="emp.division" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Country</label>
+                <input data-bind="emp.country" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Year</label>
+                <input data-bind="emp.year" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Delivery Deadline</label>
+                <input data-bind="emp.deadline" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <div class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <div class="text-xs text-slate-500 uppercase font-bold">Autosave</div>
+                  <div class="text-sm font-semibold text-slate-900 mt-1" id="autosaveStatus">Active</div>
+                  <div class="text-xs text-slate-500 mt-1">Saves locally in this browser.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="goalsContainer" class="space-y-6"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6">
+              <h4 class="font-bold">Weight Check</h4>
+              <p class="text-sm text-slate-500 mt-1">Total weight should equal <strong>100%</strong>.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-700">Total</span>
+                <span class="text-2xl font-extrabold" id="totalWeight">—</span>
+              </div>
+              <div class="mt-3 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-2 bg-emerald-500" id="totalWeightBar" style="width:0%"></div>
+              </div>
+              <p class="text-xs text-slate-500 mt-3" id="weightHint">—</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-6">
+              <h4 class="font-bold">End-of-Year Score</h4>
+              <p class="text-sm text-slate-500 mt-1">Calculated from achievement rating × weight.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-700">Weighted Score</span>
+                <span class="text-2xl font-extrabold text-slate-900" id="overallScore">—</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-3">Delivered=100% • Mostly=80% • Partially=40% • Not Delivered=0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Cascade -->
+        <div id="content-cascade" class="hidden fade-in space-y-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold">Cascade Map (Objective → Scope → KPIs → Partial Thresholds)</h3>
+              <p class="text-sm text-slate-500">Generated from worksheet goals. Click to expand/collapse.</p>
+            </div>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">Auto-updates</span>
+          </div>
+          <div id="cascadeContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- TAB: KPI Targets -->
+        <div id="content-kpis" class="hidden fade-in space-y-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold">KPI Targets (Visual)</h3>
+              <p class="text-sm text-slate-500">Auto-detects % and time targets from Measure/Outcome fields.</p>
+            </div>
+            <button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50" onclick="openGlossary()">
+              <i data-lucide="info" class="w-4 h-4"></i> Glossary
+            </button>
+          </div>
+          <div id="kpiTargetsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB: Jira Readiness -->
+        <div id="content-jira" class="hidden fade-in space-y-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold" id="sdTitle">Jira Service Desk Readiness</h3>
+              <p class="text-sm text-slate-500" id="sdSubtitle">Intake standards + SLA catalog optimized for MBO measurement in Jira.</p>
+            </div>
+            <button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50" onclick="openGlossary()">
+              <i data-lucide="book-open" class="w-4 h-4"></i> Glossary
+            </button>
+          </div>
+
+          <div class="bg-orange-50 border border-orange-200 rounded-2xl p-5">
+            <div class="flex items-start gap-3">
+              <div class="bg-orange-100 p-2 rounded-xl mt-0.5"><i data-lucide="zap" class="w-5 h-5 text-orange-700"></i></div>
+              <div>
+                <div class="font-bold text-orange-900">Jira Optimization for MBO 1 Measurement</div>
+                <div class="text-sm text-orange-800 mt-2 space-y-1">
+                  <p><strong>Custom fields:</strong> Add "Request Type" (LMS Ops / ID Build / Onboarding / Support) and "Priority" (P1/P2/P3) to every ticket for clean SLA reporting by category.</p>
+                  <p><strong>Saved filters:</strong> Create one filter per MBO category — pull SLA % and cycle time automatically for monthly check-ins with Kim.</p>
+                  <p><strong>SLA clock automation:</strong> Use Jira Automation to pause the SLA timer when a ticket moves to "Waiting for Approval" or "Blocked — IT/External".</p>
+                  <p><strong>Dashboard gadgets:</strong> Volume by request type • SLA compliance % • Average cycle time • Open backlog count. One dashboard = one source of truth.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <h4 class="font-bold">Service Catalog (Draft)</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700">Standardized + measurable</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="text-xs uppercase text-slate-500 bg-white border-b border-slate-200">
+                  <tr>
+                    <th class="px-6 py-3 text-left">Request Type</th>
+                    <th class="px-6 py-3 text-left">Scope</th>
+                    <th class="px-6 py-3 text-left">Primary KPI</th>
+                    <th class="px-6 py-3 text-left">Proposed SLA</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-semibold">Complex Program Launch</td>
+                    <td class="px-6 py-4 text-slate-600">eLearning + learning path + optional live sessions</td>
+                    <td class="px-6 py-4 text-slate-600">On-time milestones + QA pass</td>
+                    <td class="px-6 py-4 font-semibold">Project-based (defined in intake)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-semibold">LMS Administration (Ops)</td>
+                    <td class="px-6 py-4 text-slate-600">cohorts, assignments, certificates, reporting</td>
+                    <td class="px-6 py-4 text-slate-600">SLA % + cycle time</td>
+                    <td class="px-6 py-4 font-semibold">P2: 2bd &bull; P3: 3–5bd</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-semibold">Instructional Design Build</td>
+                    <td class="px-6 py-4 text-slate-600">content dev + SCORM packaging + QA</td>
+                    <td class="px-6 py-4 text-slate-600">QA pass + on-time milestone</td>
+                    <td class="px-6 py-4 font-semibold">Project-based (approval-dependent)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-semibold">Technical Support (Tier 1)</td>
+                    <td class="px-6 py-4 text-slate-600">login, reassignment, completion recovery</td>
+                    <td class="px-6 py-4 text-slate-600">First response + resolution SLA</td>
+                    <td class="px-6 py-4 font-semibold">P1: 4h &bull; P2: 1–2bd</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h4 class="font-bold mb-1">SLA Clock Protection Rules</h4>
+            <p class="text-sm text-slate-500 mb-4">These conditions pause the SLA timer in Jira — ensuring fair and accurate evaluation.</p>
+            <div class="space-y-2">
+              <div class="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+                <span class="text-sm text-slate-700">Waiting on SME approval or review sign-off</span>
+              </div>
+              <div class="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+                <span class="text-sm text-slate-700">Missing or incomplete intake information from the requester</span>
+              </div>
+              <div class="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+                <span class="text-sm text-slate-700">IT/network issues outside the LMS environment</span>
+              </div>
+              <div class="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+                <span class="text-sm text-slate-700">Shared ownership tasks not yet formally transitioned</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: Roadmap -->
+        <div id="content-roadmap" class="hidden fade-in space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Q1–Q4 Roadmap</h3>
+              <p class="text-sm text-slate-500">Each quarter is a lane. Add or remove steps as plans evolve.</p>
+            </div>
+          </div>
+          <div id="roadmapContainer" class="grid grid-cols-1 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- TAB: Alignment Items -->
+        <div id="content-questions" class="hidden fade-in space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Alignment Items (Editable)</h3>
+              <p class="text-sm text-slate-500">Open items, confirmations needed, and scoring bands for Kim's review.</p>
+            </div>
+          </div>
+          <div id="alignmentItemsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center z-[100]">
+    <div class="absolute inset-0 modal-backdrop" onclick="closeModal()"></div>
+    <div class="relative bg-white w-[95%] max-w-3xl rounded-2xl border border-slate-200 shadow-xl">
+      <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-slate-200">
+        <div class="min-w-0">
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900 truncate">Details</h3>
+          <p id="modalSubtitle" class="text-sm text-slate-500 mt-1">—</p>
+        </div>
+        <button class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50" onclick="closeModal()">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="px-6 py-5 space-y-4 max-h-[60vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+        <div class="text-xs text-slate-500">Export JSON/CSV to persist beyond browser storage resets.</div>
+        <button class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided Tour -->
+  <div id="tour" class="fixed inset-0 hidden z-[110]">
+    <div class="absolute inset-0 modal-backdrop"></div>
+    <div class="relative max-w-2xl mx-auto mt-24 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-slate-500 uppercase">Guided Review</div>
+          <div id="tourTitle" class="text-lg font-bold">Step</div>
+        </div>
+        <button class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50" onclick="endTour()">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="px-6 py-5">
+        <p id="tourText" class="text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+        <button class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50" onclick="prevTour()">Back</button>
+        <div class="text-xs text-slate-500" id="tourProgress">—</div>
+        <button class="px-3 py-2 rounded-lg bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700" onclick="nextTour()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Tabs ──────────────────────────────────────────────────────────────────
+    function switchTab(tab) {
+      ["summary","worksheet","cascade","kpis","jira","roadmap","questions"].forEach(t => {
+        const c = document.getElementById("content-"+t), b = document.getElementById("tab-"+t);
+        if (!c||!b) return;
+        if (t===tab) { c.classList.remove("hidden"); b.classList.remove("tab-inactive"); b.classList.add("tab-active"); }
+        else         { c.classList.add("hidden");    b.classList.remove("tab-active");   b.classList.add("tab-inactive"); }
+      });
+      lucide.createIcons();
+    }
+
+    // ── Modal ─────────────────────────────────────────────────────────────────
+    function openModal({title,subtitle,bodyHtml}) {
+      document.getElementById("modalTitle").textContent = title||"Details";
+      document.getElementById("modalSubtitle").textContent = subtitle||"";
+      document.getElementById("modalBody").innerHTML = bodyHtml||"";
+      document.getElementById("modal").classList.remove("hidden");
+      document.getElementById("modal").classList.add("flex");
+      lucide.createIcons();
+    }
+    function closeModal() {
+      const m = document.getElementById("modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+
+    function openGlossary() {
+      openModal({
+        title: "Glossary — Jira / KPI Terms",
+        subtitle: "Applies to Jira-based SLA measurement for MBO 1.",
+        bodyHtml: `<div class="space-y-3 text-sm text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><div class="font-bold">Priority (P1/P2/P3)</div>
+            <p class="mt-1">P1: critical/blocking (4h response). P2: standard operational (2bd). P3: low-urgency/planned (3–5bd).</p></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><div class="font-bold">SLA Compliance %</div>
+            <p class="mt-1">Percentage of tickets resolved within the defined SLA window. Target ≥ 90% by Q4.</p></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><div class="font-bold">First Response Time</div>
+            <p class="mt-1">Time from ticket creation to first agent acknowledgement. Target: ≥ 90% within 1 business day.</p></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4"><div class="font-bold">SLA Clock Pause</div>
+            <p class="mt-1">Timer pauses when: waiting on SME approval, missing intake info, IT/network issues outside LMS, or shared-ownership tasks not yet transitioned.</p></div>
+          <div class="bg-slate-900 text-white rounded-xl p-4"><div class="text-xs uppercase font-bold text-slate-300">Action Item</div>
+            <div class="mt-2">Confirm Jira as system of record with Kim. Set up Jira Automation to pause SLA on "Waiting for Approval" status transitions.</div></div>
+        </div>`
+      });
+    }
+
+    // ── Storage ───────────────────────────────────────────────────────────────
+    const PROFILES_KEY = "hd_mbo_profiles_v2";
+    const ACTIVE_PROFILE_KEY = "hd_mbo_active_profile_v2";
+    const quarterStatusOptions = ["On Track","At Risk","Off Track"];
+    const achievementOptions = ["Delivered (100%)","Mostly Delivered (80%)","Partially Delivered (40%)","Did Not Deliver (0%)"];
+
+    function achievementToPct(label) {
+      if ((label||"").startsWith("Delivered")) return 100;
+      if ((label||"").startsWith("Mostly")) return 80;
+      if ((label||"").startsWith("Partially")) return 40;
+      return 0;
+    }
+
+    const BASE_CATEGORY = {
+      OPS: { color:"orange", icon:"settings" },
+      ID:  { color:"emerald", icon:"pen-tool" },
+      ONB: { color:"blue",   icon:"globe" },
+      GOV: { color:"slate",  icon:"shield" },
+    };
+
+    function catBadge(cat) {
+      const map = { orange:"bg-orange-50 text-orange-700 border-orange-200", blue:"bg-blue-50 text-blue-700 border-blue-200",
+        emerald:"bg-emerald-50 text-emerald-700 border-emerald-200", slate:"bg-slate-100 text-slate-700 border-slate-200" };
+      return map[(BASE_CATEGORY[cat]||BASE_CATEGORY.GOV).color] || map.slate;
+    }
+    function catHeaderClass(cat) {
+      const map = { orange:"bg-orange-50 border-orange-200", blue:"bg-blue-50 border-blue-200",
+        emerald:"bg-emerald-50 border-emerald-200", slate:"bg-slate-50 border-slate-200" };
+      return map[(BASE_CATEGORY[cat]||BASE_CATEGORY.GOV).color] || map.slate;
+    }
+    function escapeHtml(s) { return (s??"").toString().replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+    function escapeAttr(s) { return (s??"").toString().replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;"); }
+
+    // ── DEFAULT STATE — FINALIZED MBOs 50/20/20/10 ───────────────────────────
+    function defaultState() {
+      return {
+        ui: { tourSeen:false, tourDismissed:false },
+        settings: { serviceDesk:"Jira", serviceDeskOther:"" },
+        categoryConfig: {
+          OPS: "LMS Ops",
+          ID:  "Instructional Design",
+          ONB: "Global Onboarding",
+          GOV: "Learning Experience & Governance"
+        },
+        emp: {
+          name:"Jorge A. Gonzalez", title:"LMS & Instructional Design Specialist", id:"",
+          manager:"Kimberly Guzmán", division:"Talent Management / L&D", country:"Mexico",
+          year:"2026", deadline:"Wednesday, Feb 25, 2026"
+        },
+        roadmap: [
+          { q:"Q1", title:"Baseline + Standards", items:[
+            "Jira service catalog + intake standards live",
+            "Baseline volume + cycle time established",
+            "QA checklist finalized (SCORM, certs, formats)",
+            "SLA clock pause rules documented in Jira"
+          ]},
+          { q:"Q2", title:"Build + Measure", items:[
+            "Onboarding assets produced (Articulate/Canva/Synthesia)",
+            "SABA learning paths + cohorts configured",
+            "NPS/CSAT measurement method live",
+            "Jira dashboard: volume, SLA%, cycle time"
+          ]},
+          { q:"Q3", title:"Execute + Pilot", items:[
+            "Global Onboarding pilot (enrollment / tracking)",
+            "SLA compliance improving toward 90%",
+            "Rework reduction: target ≤ 1 revision/asset",
+            "NPS/CSAT baseline data captured"
+          ]},
+          { q:"Q4", title:"Scale + Improve", items:[
+            "Sustain SLA compliance ≥ 90%",
+            "Onboarding model scalable + documented",
+            "2+ learner experience improvements delivered",
+            "Full-year metrics report for Kim review"
+          ]},
+        ],
+        alignmentItems: [
+          { title:"Two Things to Confirm with Kim", items:"1. Weight split — does 50/20/20/10 align with her view of role priority?\n2. Ticketing tool — confirm Jira as system of record for MBO 1 measurement\n   (Email to Tanu already drafted and in motion to clarify Jira setup)" },
+          { title:"Scope & Boundary Agreements", items:"SLA clock pauses confirmed: SME approval waits, missing intake info, IT/network issues outside LMS\nRole split and ownership boundaries documented before Q1 ends\nShared ownership tasks not yet transitioned — timeline to clarify with Kim" },
+          { title:"Jira Setup Actions", items:"Add custom fields: Request Type (LMS Ops/ID Build/Onboarding/Support) + Priority (P1/P2/P3)\nCreate saved filters per MBO category for monthly reporting pull\nBuild Jira Automation: pause SLA when status = 'Waiting for Approval' or 'Blocked — IT'\nDashboard gadgets: Volume by type | SLA % | Avg cycle time | Open backlog" },
+          { title:"Scoring Bands (for Kim's Worksheet)", items:"100% — Target fully met\n80%  — Within 5–10% of target, minor gaps\n40%  — Partially delivered, significant gaps\n0%   — Not delivered" },
+        ],
+        goals: [
+          {
+            num:1, category:"OPS", title:"LMS Operational Excellence",
+            outcome:"Reliable, accurate, and on-time LMS operations through standardized intake, SLA-based execution, and high data integrity.",
+            weight:50,
+            action:"Ensure reliable, accurate, and on-time LMS operations through standardized intake, SLA-based execution, and high data integrity.\n\nScope (what I own):\n• Course/module creation, updates, SCORM uploads\n• Cohort & group configuration, assignment rules\n• Certificates and completion settings\n• Tier-1 learner support (login issues, reassignments, module errors)\n• Reporting (compliance, activity, completions)\n• Intake management via Jira (moving from Excel)",
+            measure:"KPIs:\n• SLA Compliance ≥ 90% by Q4 (measured via Jira)\n• First response ≥ 90% within 1 business day\n• Error/Rework rate ≤ 5% (wrong enrollments, broken configs)\n• 100% of requests logged in Jira (system of record)\n\nData Sources: Jira ticket metrics + LMS audit checks\n\nProtection clause: SLA clock pauses when waiting on SME approval, IT/network issues outside LMS, or missing intake information.",
+            timing:"Q1: Jira intake standards live + baseline volume/cycle time\nQ2–Q3: Optimization + SLA performance improvement\nQ4: Sustain ≥ 90% SLA compliance",
+            partial:"Mostly Delivered (80%): SLA 80–89% and error rate ≤ 8%\nPartially Delivered (40%): SLA 60–79% or recurring rework patterns\nNot Delivered (0%): SLA < 60% and/or high operational errors",
+            quarters:{Q1:{status:"On Track",comments:""},Q2:{status:"On Track",comments:""},Q3:{status:"On Track",comments:""},Q4:{status:"On Track",comments:""}},
+            fullYear:{achievement:"Delivered (100%)",comments:""}
+          },
+          {
+            num:2, category:"ID", title:"Instructional Design & Content Quality",
+            outcome:"Digital learning assets that meet brand standards, pass QA, and are deployment-ready with minimal rework.",
+            weight:20,
+            action:"Produce digital learning assets that meet brand standards, pass QA, and are ready for deployment with minimal rework.\n\nScope (what I own):\n• Module design & production (Articulate, Canva, Synthesia)\n• SCORM packaging and version control\n• QA checklist compliance before every publish\n• Translation-ready formatting",
+            measure:"KPIs:\n• 100% of assets pass QA checklist before publishing\n• ≤ 1 major revision cycle per asset on average\n• On-time delivery vs. agreed milestones ≥ 90%\n\nData Sources: Milestone log + QA checklist results + review notes in Jira",
+            timing:"Q1–Q4: Ongoing production aligned to L&D priorities\nQ1: QA checklist finalized and applied to all new assets\nQ2+: Milestone tracking active in Jira",
+            partial:"Mostly Delivered (80%): Minor rework; deadlines met with small delays\nPartially Delivered (40%): Multiple rework loops or missed milestones\nNot Delivered (0%): Deliverables not produced or not approved by year-end",
+            quarters:{Q1:{status:"On Track",comments:""},Q2:{status:"On Track",comments:""},Q3:{status:"On Track",comments:""},Q4:{status:"On Track",comments:""}},
+            fullYear:{achievement:"Delivered (100%)",comments:""}
+          },
+          {
+            num:3, category:"ONB", title:"Global Onboarding Enablement",
+            outcome:"Successful pilot execution by building scalable SABA LMS structures and producing required onboarding digital assets.",
+            weight:20,
+            action:"Enable successful Global Onboarding pilot by converting the framework into scalable LMS learning paths and producing the required digital assets.\n\nScope (what I own):\n• Onboarding module production (Articulate/Canva/Synthesia)\n• LMS structure setup: learning paths, cohorts, assignment rules in SABA\n• Pilot support: enrollment, tracking, rapid issue resolution",
+            measure:"KPIs:\n• 100% of onboarding assets delivered by pilot milestone\n• 100% QA pass rate before release\n• Pilot completion rate ≥ 85% within agreed timeframe\n• Time-to-enroll new hires < 48 hours from request\n\nData Sources: LMS reports + cohort tracking + timestamps in SABA",
+            timing:"Q1–Q2: Build onboarding assets + configure SABA LMS structure\nQ3: Pilot support (enrollment, tracking, issue resolution)\nQ4: Iterate/optimize based on pilot feedback",
+            partial:"Mostly Delivered (80%): Pilot launched with minor gaps; completion near target\nPartially Delivered (40%): Pilot delayed or completion below 85%\nNot Delivered (0%): Pilot not executed or major defects post-launch",
+            quarters:{Q1:{status:"On Track",comments:""},Q2:{status:"On Track",comments:""},Q3:{status:"On Track",comments:""},Q4:{status:"On Track",comments:""}},
+            fullYear:{achievement:"Delivered (100%)",comments:""}
+          },
+          {
+            num:4, category:"GOV", title:"Learning Experience & Governance",
+            outcome:"Measurable feedback loop and basic governance standards supporting continuous improvement of the learner experience.",
+            weight:10,
+            action:"Establish a measurable feedback loop and basic governance standards to support continuous improvement.\n\nScope (what I own):\n• Post-course surveys / NPS pulse implementation\n• Monthly operations reporting (volume, SLA%, cycle time)\n• Light STAR Academy LMS support (uploads, audience mapping)\n• SLA tier documentation once Jira is confirmed",
+            measure:"KPIs:\n• Measurement method live by Q2\n• NPS/CSAT baseline established Q2, improved by Q4\n• Minimum 2 learner experience improvements delivered per quarter\n• Monthly dashboard delivered (volume, SLA%, cycle time, backlog)\n\nData Sources: Survey tool + Jira reporting + LMS activity logs",
+            timing:"Q1–Q2: Implement measurement method + SLA tier documentation in Jira\nQ2: NPS/CSAT baseline established\nQ3–Q4: Deliver quarterly improvements + mature monthly reporting",
+            partial:"Mostly Delivered (80%): Measurement live with minor gaps; 1–2 improvements per quarter\nPartially Delivered (40%): Measurement documented but inconsistently applied\nNot Delivered (0%): No measurement method or reporting cadence established",
+            quarters:{Q1:{status:"On Track",comments:""},Q2:{status:"On Track",comments:""},Q3:{status:"On Track",comments:""},Q4:{status:"On Track",comments:""}},
+            fullYear:{achievement:"Delivered (100%)",comments:""}
+          }
+        ]
+      };
+    }
+
+    function loadProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY)||"{}"); } catch { return {}; } }
+    function saveProfiles(p) { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); }
+    function getActiveProfileId() { return localStorage.getItem(ACTIVE_PROFILE_KEY)||"profile-1"; }
+    function setActiveProfileId(id) { localStorage.setItem(ACTIVE_PROFILE_KEY, id); }
+
+    function ensureProfiles() {
+      const p = loadProfiles(), a = getActiveProfileId();
+      if (!p[a]) { p[a] = { label:"Jorge A. Gonzalez", state:defaultState() }; saveProfiles(p); }
+      return p;
+    }
+
+    let profiles = ensureProfiles();
+    let activeProfileId = getActiveProfileId();
+    let state = structuredClone(profiles[activeProfileId].state);
+
+    function persistCurrentProfile(showFlash=true) {
+      profiles[activeProfileId].state = state;
+      saveProfiles(profiles);
+      if (showFlash) flashAutosave("Saved");
+      renderAll();
+    }
+    function flashAutosave(text) {
+      const el = document.getElementById("autosaveStatus");
+      if (!el) return;
+      el.textContent = text; el.classList.add("text-emerald-700");
+      setTimeout(()=>{ el.textContent="Active"; el.classList.remove("text-emerald-700"); },900);
+    }
+
+    function renderProfileSelect() {
+      const sel = document.getElementById("profileSelect");
+      sel.innerHTML = "";
+      Object.entries(profiles).forEach(([id,p])=>{
+        const o = document.createElement("option");
+        o.value=id; o.textContent=p.label;
+        if (id===activeProfileId) o.selected=true;
+        sel.appendChild(o);
+      });
+      sel.onchange = ()=>{
+        persistCurrentProfile(false);
+        activeProfileId=sel.value; setActiveProfileId(activeProfileId);
+        state=structuredClone(profiles[activeProfileId].state);
+        bindAllInputs(); renderGoals(); renderAll(); lucide.createIcons();
+      };
+    }
+
+    function newProfile() {
+      const label=prompt("New profile name:","Employee 2"); if (!label) return;
+      const id="profile-"+Math.random().toString(16).slice(2);
+      profiles[id]={label,state:defaultState()}; saveProfiles(profiles);
+      activeProfileId=id; setActiveProfileId(id);
+      state=structuredClone(profiles[id].state);
+      renderProfileSelect(); bindAllInputs(); renderGoals(); renderAll();
+    }
+    function duplicateProfile() {
+      const label=prompt("Duplicate profile name:",(profiles[activeProfileId]?.label||"Employee")+" (Copy)"); if (!label) return;
+      const id="profile-"+Math.random().toString(16).slice(2);
+      profiles[id]={label,state:structuredClone(state)}; saveProfiles(profiles);
+      renderProfileSelect(); flashAutosave("Duplicated");
+    }
+    function deleteProfile() {
+      if (Object.keys(profiles).length<=1){alert("Must keep at least one profile.");return;}
+      if (!confirm("Delete this profile?")) return;
+      delete profiles[activeProfileId]; saveProfiles(profiles);
+      activeProfileId=Object.keys(profiles)[0]; setActiveProfileId(activeProfileId);
+      state=structuredClone(profiles[activeProfileId].state);
+      renderProfileSelect(); bindAllInputs(); renderGoals(); renderAll();
+    }
+
+    function getServiceDeskLabel() {
+      const v=state.settings?.serviceDesk||"Jira";
+      return v==="Other"?(state.settings?.serviceDeskOther?.trim()||"Service Desk"):v;
+    }
+
+    function bindAllInputs() {
+      document.querySelectorAll("[data-bind]").forEach(input=>{
+        const [root,key]=input.getAttribute("data-bind").split(".");
+        if (!state[root]) state[root]={};
+        input.value=state[root][key]??"";
+        input.oninput=()=>{ state[root][key]=input.value; persistCurrentProfile(false); };
+        if (input.tagName==="SELECT") input.onchange=input.oninput;
+      });
+      document.getElementById("hdrPreparedBy").textContent=state.emp.name||"—";
+      document.getElementById("hdrDate").textContent="Updated: "+new Date().toLocaleDateString();
+      const tool=getServiceDeskLabel();
+      document.getElementById("hdrSubline").textContent=
+        `Alignment Overview • SABA LMS • ${tool} • Content Production (Articulate / Canva / Synthesia)`;
+      document.getElementById("sdTitle").textContent=`${tool} Service Desk Readiness`;
+      document.getElementById("sdSubtitle").textContent=
+        `Intake standards + SLA catalog optimized for MBO measurement in ${tool}.`;
+      const suggest=!state.ui?.tourSeen&&!state.ui?.tourDismissed;
+      document.getElementById("tourBanner").classList.toggle("hidden",!suggest);
+      document.getElementById("tourPulse").classList.toggle("hidden",!suggest);
+    }
+    function dismissTourBanner(){ state.ui.tourDismissed=true; persistCurrentProfile(false); }
+
+    function statusBadgeClass(s) {
+      if (s==="On Track") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (s==="At Risk")  return "bg-yellow-50 text-yellow-700 border-yellow-200";
+      return "bg-red-50 text-red-700 border-red-200";
+    }
+    function clampInt(v,min,max){ const n=Number.parseInt(v??"0",10); return Number.isNaN(n)?min:Math.max(min,Math.min(max,n)); }
+
+    // ── Goals ─────────────────────────────────────────────────────────────────
+    function renderGoals() {
+      const container=document.getElementById("goalsContainer");
+      container.innerHTML="";
+      state.goals.forEach(g=>{
+        const catLabel=state.categoryConfig?.[g.category]||g.category;
+        const base=BASE_CATEGORY[g.category]||BASE_CATEGORY.GOV;
+        const card=document.createElement("div");
+        card.className="bg-white border border-slate-200 rounded-2xl overflow-hidden";
+        card.innerHTML=`
+          <div class="px-6 py-4 border-b border-slate-200 ${catHeaderClass(g.category)} flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 uppercase">MBO ${g.num}</span>
+                <span class="text-xs font-semibold px-2 py-1 rounded-full border ${catBadge(g.category)}">${escapeHtml(catLabel)}</span>
+              </div>
+              <div class="text-lg font-extrabold text-slate-900 truncate mt-1">${escapeHtml(g.title||`Goal ${g.num}`)}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="text-xs font-bold text-slate-500 uppercase">Category</div>
+                <select class="mt-1 rounded-xl border border-slate-200 px-2 py-1 text-sm font-semibold bg-white" data-goal-category="${g.num}">
+                  ${["OPS","ID","ONB","GOV"].map(o=>`<option value="${o}" ${o===g.category?"selected":""}>${escapeHtml(state.categoryConfig?.[o]||o)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-slate-500 uppercase">Weight %</div>
+                <input type="number" min="0" max="100" step="1"
+                  class="mt-1 w-20 rounded-xl border border-slate-200 px-2 py-1 text-sm text-right font-bold"
+                  value="${Number(g.weight||0)}" data-goal-weight="${g.num}" />
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-slate-500 uppercase">EoY</div>
+                <select class="mt-1 rounded-xl border border-slate-200 px-2 py-1 text-sm font-semibold bg-white" data-goal-achievement="${g.num}">
+                  ${achievementOptions.map(o=>`<option value="${o}" ${o===g.fullYear.achievement?"selected":""}>${o}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Objective Title</label>
+                <input class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" value="${escapeAttr(g.title)}" data-goal-title="${g.num}" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Business Outcome</label>
+                <input class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" value="${escapeAttr(g.outcome||"")}" data-goal-outcome="${g.num}" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Timing / Due Dates</label>
+                <textarea rows="3" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" data-goal-timing="${g.num}">${escapeHtml(g.timing)}</textarea>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-500 uppercase">Action / Scope</label>
+                <textarea rows="3" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" data-goal-action="${g.num}">${escapeHtml(g.action)}</textarea>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-500 uppercase">Measure / KPIs + Data Sources</label>
+              <textarea rows="5" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" data-goal-measure="${g.num}">${escapeHtml(g.measure)}</textarea>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-500 uppercase">Partial Achievement Defined</label>
+              <textarea rows="3" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" data-goal-partial="${g.num}">${escapeHtml(g.partial)}</textarea>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold">Quarterly Target Monitoring</h5>
+                <div class="text-xs text-slate-500">Q1–Q4 status + comments</div>
+              </div>
+              <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${["Q1","Q2","Q3","Q4"].map(q=>`
+                  <div class="bg-white border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="font-bold">${q}</div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusBadgeClass(g.quarters[q].status)}" id="goal-${g.num}-${q}-badge">${g.quarters[q].status}</span>
+                        <select class="rounded-lg border border-slate-200 px-2 py-1 text-xs font-semibold bg-white" data-goal-q-status="${g.num}" data-q="${q}">
+                          ${quarterStatusOptions.map(o=>`<option value="${o}" ${o===g.quarters[q].status?"selected":""}>${o}</option>`).join("")}
+                        </select>
+                      </div>
+                    </div>
+                    <textarea rows="3" class="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" placeholder="Quarterly update comments..."
+                      data-goal-q-comments="${g.num}" data-q="${q}">${escapeHtml(g.quarters[q].comments||"")}</textarea>
+                  </div>`).join("")}
+              </div>
+            </div>
+            <div class="bg-slate-900 text-white rounded-2xl p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-300 uppercase font-bold">Full Year Summary</div>
+                  <div class="text-sm text-slate-200 mt-1">Capture results and context for end-of-year scoring.</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-slate-300 uppercase font-bold">Weighted Score</div>
+                  <div class="text-2xl font-extrabold text-white" id="goal-${g.num}-score">—</div>
+                </div>
+              </div>
+              <textarea rows="3" class="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-slate-300"
+                placeholder="Full year comments..." data-goal-full-comments="${g.num}">${escapeHtml(g.fullYear.comments||"")}</textarea>
+            </div>
+          </div>`;
+        container.appendChild(card);
+      });
+      bindGoalInputs();
+      updateTotalsAndScoring();
+      lucide.createIcons();
+    }
+
+    function bindGoalInputs() {
+      document.querySelectorAll("[data-goal-title]").forEach(el=>{const n=+el.getAttribute("data-goal-title"); el.oninput=()=>{state.goals.find(x=>x.num===n).title=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-goal-outcome]").forEach(el=>{const n=+el.getAttribute("data-goal-outcome"); el.oninput=()=>{state.goals.find(x=>x.num===n).outcome=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-goal-category]").forEach(el=>{const n=+el.getAttribute("data-goal-category"); el.onchange=()=>{state.goals.find(x=>x.num===n).category=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-goal-weight]").forEach(el=>{
+        const n=+el.getAttribute("data-goal-weight");
+        el.oninput=()=>{ const g=state.goals.find(x=>x.num===n); g.weight=clampInt(el.value,0,100); el.value=g.weight; persistCurrentProfile(false); };
+      });
+      document.querySelectorAll("[data-goal-achievement]").forEach(el=>{const n=+el.getAttribute("data-goal-achievement"); el.onchange=()=>{state.goals.find(x=>x.num===n).fullYear.achievement=el.value; persistCurrentProfile(false);};});
+      [["data-goal-action","action"],["data-goal-measure","measure"],["data-goal-timing","timing"],["data-goal-partial","partial"]].forEach(([attr,key])=>{
+        document.querySelectorAll(`[${attr}]`).forEach(el=>{const n=+el.getAttribute(attr); el.oninput=()=>{state.goals.find(x=>x.num===n)[key]=el.value; persistCurrentProfile(false);};});
+      });
+      document.querySelectorAll("[data-goal-q-status]").forEach(el=>{
+        const n=+el.getAttribute("data-goal-q-status"), q=el.getAttribute("data-q");
+        el.onchange=()=>{
+          state.goals.find(x=>x.num===n).quarters[q].status=el.value;
+          const b=document.getElementById(`goal-${n}-${q}-badge`);
+          if (b){b.textContent=el.value; b.className=`text-xs font-semibold px-2 py-1 rounded-full border ${statusBadgeClass(el.value)}`;}
+          persistCurrentProfile(false);
+        };
+      });
+      document.querySelectorAll("[data-goal-q-comments]").forEach(el=>{
+        const n=+el.getAttribute("data-goal-q-comments"), q=el.getAttribute("data-q");
+        el.oninput=()=>{state.goals.find(x=>x.num===n).quarters[q].comments=el.value; persistCurrentProfile(false);};
+      });
+      document.querySelectorAll("[data-goal-full-comments]").forEach(el=>{
+        const n=+el.getAttribute("data-goal-full-comments");
+        el.oninput=()=>{state.goals.find(x=>x.num===n).fullYear.comments=el.value; persistCurrentProfile(false);};
+      });
+    }
+
+    // ── Executive Summary ─────────────────────────────────────────────────────
+    const scopeDetails = {
+      content:{ title:"Content Production (Instructional Design)", subtitle:"Tools + deliverables", bullets:[
+        "Articulate: interactive modules, quizzes, SCORM packaging",
+        "Canva: visuals, job aids, templates, brand-aligned graphics",
+        "Synthesia: scripted AI video assets",
+        "QA: navigation, completion tracking, localization readiness",
+        "Version control for all SCORM files"
+      ]},
+      lms:{ title:"LMS Administration (SABA)", subtitle:"Configuration + operations", bullets:[
+        "Course/module creation, updates, SCORM uploads",
+        "Cohorts, groups, audiences, assignment rules",
+        "Certificates and completion configurations",
+        "Programs / learning paths",
+        "Reporting (compliance/activity/completions) + data validation",
+        "Intake management via Jira"
+      ]},
+      support:{ title:"Learner Support (Tier 1)", subtitle:"Operational support inside LMS", bullets:[
+        "LMS login issues, progress recovery, reassignment",
+        "Completion not recorded troubleshooting",
+        "Basic learner guidance / how-to support",
+        "STAR Academy light support (uploads, audience mapping)"
+      ]},
+    };
+
+    function renderExecutiveSummary() {
+      const grid=document.getElementById("outcomesGrid");
+      grid.innerHTML="";
+      state.goals.filter(g=>(g.weight||0)>0).sort((a,b)=>(b.weight||0)-(a.weight||0)).slice(0,3).forEach(g=>{
+        const base=BASE_CATEGORY[g.category]||BASE_CATEGORY.GOV;
+        const catLabel=state.categoryConfig?.[g.category]||g.category;
+        const colorMap={
+          orange:{bg:"bg-orange-100",fg:"text-orange-700",chip:"border-orange-200 bg-orange-50 text-orange-700"},
+          blue:{bg:"bg-blue-100",fg:"text-blue-700",chip:"border-blue-200 bg-blue-50 text-blue-700"},
+          emerald:{bg:"bg-emerald-100",fg:"text-emerald-700",chip:"border-emerald-200 bg-emerald-50 text-emerald-700"},
+          slate:{bg:"bg-slate-100",fg:"text-slate-700",chip:"border-slate-200 bg-slate-100 text-slate-700"}
+        };
+        const cm=colorMap[base.color]||colorMap.slate;
+        const card=document.createElement("div");
+        card.className="bg-slate-50 border border-slate-200 rounded-2xl p-5 card-hover transition-all cursor-pointer";
+        card.onclick=()=>openModal({
+          title:`${g.title} (${catLabel})`,
+          subtitle:`Weight: ${g.weight}% • Edit full details in MBO Worksheet`,
+          bodyHtml:`<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
+            <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="text-xs font-bold text-slate-500 uppercase">Business Outcome</div><div class="mt-2">${escapeHtml(g.outcome||"")}</div></div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4"><div class="text-xs font-bold text-slate-500 uppercase">Timing</div><pre class="mt-2 whitespace-pre-wrap text-sm">${escapeHtml(g.timing||"")}</pre></div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4 md:col-span-2"><div class="text-xs font-bold text-slate-500 uppercase">KPIs + Measurement</div><pre class="mt-2 whitespace-pre-wrap text-sm">${escapeHtml(g.measure||"")}</pre></div>
+          </div>`
+        });
+        card.innerHTML=`
+          <div class="flex items-start justify-between gap-3">
+            <div><p class="text-xs font-bold text-slate-500 uppercase tracking-wider">MBO ${g.num}</p><h3 class="text-lg font-bold mt-1">${escapeHtml(catLabel)}</h3></div>
+            <div class="${cm.bg} ${cm.fg} p-2 rounded-xl"><i data-lucide="${base.icon}" class="w-5 h-5"></i></div>
+          </div>
+          <div class="mt-3"><span class="inline-flex items-center gap-2 px-2 py-1 rounded-full border ${cm.chip} text-xs font-semibold">${escapeHtml(g.title)} • ${g.weight}%</span></div>
+          <p class="text-sm text-slate-600 mt-3">${escapeHtml(g.outcome||"")}</p>
+          <p class="text-xs text-slate-500 mt-3">Click for KPIs + timing details</p>`;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("scopeBlock").innerHTML=`
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold">Role Scope (Clickable)</h3>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">Details</span>
+          </div>
+          <div class="space-y-3">
+            ${renderScopeRow("content","Content Production (ID)")}
+            ${renderScopeRow("lms","LMS Administration (SABA)")}
+            ${renderScopeRow("support","Learner Support (Tier 1)")}
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold">SLA Protection Clauses</h3>
+            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700">Fair Evaluation</span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+              <span><strong>SME approval waits:</strong> SLA clock pauses while waiting on review sign-off.</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+              <span><strong>Missing intake info:</strong> Clock pauses if requester hasn't submitted complete information.</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+              <span><strong>IT boundary:</strong> Non-LMS network/SSO issues route to IT, not counted against SLA.</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="pause-circle" class="w-4 h-4 text-orange-600 mt-0.5"></i>
+              <span><strong>Shared ownership:</strong> Tasks not yet formally transitioned are excluded from SLA tracking.</span></li>
+          </ul>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    function renderScopeRow(key,label) {
+      return `<button class="w-full text-left bg-slate-50 border border-slate-200 rounded-xl p-4 hover:bg-slate-100 transition" onclick="openScope('${key}')">
+        <div class="flex items-start justify-between gap-3">
+          <div><div class="font-bold text-slate-900">${label}</div><div class="text-xs text-slate-500 mt-1">Click to expand details</div></div>
+          <div class="text-slate-400"><i data-lucide="chevron-right" class="w-5 h-5"></i></div>
+        </div></button>`;
+    }
+    function openScope(key) {
+      const d=scopeDetails[key];
+      openModal({ title:d.title, subtitle:d.subtitle,
+        bodyHtml:`<div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-slate-500 uppercase">Included activities</div>
+          <ul class="mt-2 text-sm text-slate-700 space-y-2">
+            ${d.bullets.map(b=>`<li class="flex gap-2"><span class="text-orange-600 font-bold">•</span><span>${escapeHtml(b)}</span></li>`).join("")}
+          </ul></div>`});
+    }
+
+    // ── Cascade ───────────────────────────────────────────────────────────────
+    function renderCascade() {
+      const container=document.getElementById("cascadeContainer");
+      container.innerHTML="";
+      state.goals.filter(g=>(g.weight||0)>0).sort((a,b)=>(b.weight||0)-(a.weight||0)).forEach(g=>{
+        const catLabel=state.categoryConfig?.[g.category]||g.category;
+        const base=BASE_CATEGORY[g.category]||BASE_CATEGORY.GOV;
+        const card=document.createElement("details");
+        card.className="bg-white border border-slate-200 rounded-2xl p-6 card-hover transition-all";
+        card.open=true;
+        card.innerHTML=`
+          <summary class="cursor-pointer list-none">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="${catHeaderClass(g.category)} border border-slate-200 p-2 rounded-xl mt-0.5"><i data-lucide="${base.icon}" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <p class="text-xs font-bold text-slate-500 uppercase">MBO ${g.num}</p>
+                    <span class="text-xs font-semibold px-2 py-1 rounded-full border ${catBadge(g.category)}">${escapeHtml(catLabel)}</span>
+                  </div>
+                  <h4 class="text-lg font-bold mt-1">${escapeHtml(g.title)}</h4>
+                  <p class="text-sm text-slate-500 mt-1">${escapeHtml(g.outcome||"")}</p>
+                </div>
+              </div>
+              <div class="text-right"><p class="text-xs text-slate-500">Weight</p><p class="text-2xl font-extrabold">${g.weight}%</p></div>
+            </div>
+          </summary>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold text-slate-500 uppercase">Action / Scope</div>
+              <div class="mt-2 text-sm text-slate-700 whitespace-pre-wrap">${escapeHtml(g.action)}</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="text-xs font-bold text-slate-500 uppercase">Measure / KPIs</div>
+              <div class="mt-2 text-sm text-slate-700 whitespace-pre-wrap">${escapeHtml(g.measure)}</div>
+            </div>
+            <div class="bg-slate-900 text-white rounded-xl p-4 lg:col-span-2">
+              <div class="text-xs font-bold text-slate-300 uppercase">Partial Achievement Defined</div>
+              <div class="mt-2 text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(g.partial)}</div>
+            </div>
+          </div>`;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // ── KPI Targets ───────────────────────────────────────────────────────────
+    function extractTargets(text) {
+      const t=(text||"").replaceAll("–","-");
+      const percentRanges=[...t.matchAll(/(\d{1,3})\s*-\s*(\d{1,3})\s*%/g)].map(m=>({min:+m[1],max:+m[2]}));
+      const percents=[...t.matchAll(/(\d{1,3})\s*%/g)].map(m=>+m[1]);
+      const ops=[...t.matchAll(/(≤|<|>=|≥)\s*(\d+)\s*(business day|business days|bd|day|days|hours|hrs|h)/gi)].map(m=>({op:m[1],value:+m[2],unit:m[3]}));
+      return {percentRanges,percents,ops};
+    }
+
+    function renderKpiTargets() {
+      const container=document.getElementById("kpiTargetsContainer");
+      container.innerHTML="";
+      state.goals.filter(g=>(g.weight||0)>0).sort((a,b)=>(b.weight||0)-(a.weight||0)).forEach(g=>{
+        const catLabel=state.categoryConfig?.[g.category]||g.category;
+        const base=BASE_CATEGORY[g.category]||BASE_CATEGORY.GOV;
+        const targets=extractTargets(g.measure);
+        const pctBars=[], seen=new Set();
+        targets.percentRanges.forEach(r=>{pctBars.push({label:`${r.min}–${r.max}%`,value:Math.round((r.min+r.max)/2)}); seen.add(r.min); seen.add(r.max);});
+        targets.percents.forEach(p=>{if (pctBars.length>=4||seen.has(p)) return; pctBars.push({label:`${p}%`,value:p}); seen.add(p);});
+        const timeChips=targets.ops.slice(0,4).map(o=>`${o.op} ${o.value} ${o.unit}`);
+        const barColor=base.color==="blue"?"bg-blue-500":base.color==="emerald"?"bg-emerald-500":base.color==="orange"?"bg-orange-500":"bg-slate-500";
+        const card=document.createElement("div");
+        card.className="bg-white border border-slate-200 rounded-2xl p-5";
+        card.innerHTML=`
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold px-2 py-1 rounded-full border ${catBadge(g.category)}">${escapeHtml(catLabel)}</span>
+                <span class="text-xs text-slate-500">MBO ${g.num} • ${g.weight}%</span>
+              </div>
+              <h4 class="text-lg font-bold mt-2">${escapeHtml(g.title)}</h4>
+            </div>
+            <div class="${catHeaderClass(g.category)} border border-slate-200 p-2 rounded-xl">
+              <i data-lucide="${base.icon}" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="text-xs font-bold text-slate-500 uppercase">Detected % Targets</div>
+            <div class="mt-2 space-y-3">
+              ${pctBars.length?pctBars.map(b=>`
+                <div>
+                  <div class="flex justify-between text-xs text-slate-600 mb-1"><span>${escapeHtml(b.label)}</span><span class="font-semibold">${b.value}%</span></div>
+                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-2 ${barColor}" style="width:${Math.min(100,Math.max(0,b.value))}%"></div></div>
+                </div>`).join(""):`<div class="text-sm text-slate-500 mt-2">No % targets detected — tracked in KPI text below.</div>`}
+            </div>
+            ${timeChips.length?`<div class="mt-4"><div class="text-xs font-bold text-slate-500 uppercase">Time Targets</div>
+              <div class="mt-2 flex flex-wrap gap-2">${timeChips.map(c=>`<span class="text-xs font-semibold px-2 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700">${escapeHtml(c)}</span>`).join("")}</div></div>`:""}
+            <button class="mt-4 inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50"
+              onclick="openModal({title:'KPIs — ${escapeAttr(g.title)}',subtitle:'Edit in Worksheet',bodyHtml:'<pre class=\\'whitespace-pre-wrap text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-4\\'>${escapeHtml(g.measure).replaceAll("'","&#39;")}</pre>'})">
+              <i data-lucide="file-text" class="w-4 h-4"></i> View Full KPI Text
+            </button>
+          </div>`;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // ── Roadmap ───────────────────────────────────────────────────────────────
+    function renderRoadmap() {
+      const container=document.getElementById("roadmapContainer");
+      container.innerHTML="";
+      state.roadmap.forEach((r,idx)=>{
+        const card=document.createElement("div");
+        card.className="bg-white border border-slate-200 rounded-2xl p-5";
+        card.innerHTML=`
+          <div class="text-xs font-bold text-slate-500 uppercase">${escapeHtml(r.q)}</div>
+          <input class="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" value="${escapeAttr(r.title)}" data-roadmap-title="${idx}" />
+          <div class="mt-3 flex flex-wrap gap-2" id="roadmap-chips-${idx}"></div>
+          <button class="mt-3 inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50" data-roadmap-add="${idx}">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Step
+          </button>`;
+        container.appendChild(card);
+        const chipsEl=card.querySelector(`#roadmap-chips-${idx}`);
+        (r.items||[]).forEach((item,j)=>{
+          const chip=document.createElement("div");
+          chip.className="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-slate-200 bg-slate-50";
+          chip.innerHTML=`<input class="bg-transparent outline-none text-sm w-48" value="${escapeAttr(item)}" data-roadmap-item="${idx}" data-roadmap-item-idx="${j}" />
+            <button class="text-slate-400 hover:text-red-600" data-roadmap-remove="${idx}" data-roadmap-remove-idx="${j}" title="Remove">×</button>`;
+          chipsEl.appendChild(chip);
+        });
+      });
+      document.querySelectorAll("[data-roadmap-title]").forEach(el=>{const i=+el.getAttribute("data-roadmap-title"); el.oninput=()=>{state.roadmap[i].title=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-roadmap-item]").forEach(el=>{const i=+el.getAttribute("data-roadmap-item"),j=+el.getAttribute("data-roadmap-item-idx"); el.oninput=()=>{state.roadmap[i].items[j]=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-roadmap-remove]").forEach(btn=>{const i=+btn.getAttribute("data-roadmap-remove"),j=+btn.getAttribute("data-roadmap-remove-idx"); btn.onclick=()=>{state.roadmap[i].items.splice(j,1); persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-roadmap-add]").forEach(btn=>{const i=+btn.getAttribute("data-roadmap-add"); btn.onclick=()=>{state.roadmap[i].items.push("New step..."); persistCurrentProfile(false);};});
+      lucide.createIcons();
+    }
+
+    // ── Alignment Items ───────────────────────────────────────────────────────
+    function renderAlignmentItems() {
+      const container=document.getElementById("alignmentItemsContainer");
+      container.innerHTML="";
+      state.alignmentItems.forEach((a,idx)=>{
+        const card=document.createElement("div");
+        card.className="bg-white border border-slate-200 rounded-2xl p-6";
+        card.innerHTML=`
+          <input class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" value="${escapeAttr(a.title)}" data-align-title="${idx}" />
+          <textarea rows="7" class="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" data-align-items="${idx}">${escapeHtml(a.items)}</textarea>
+          <div class="text-xs text-slate-500 mt-2">One item per line.</div>`;
+        container.appendChild(card);
+      });
+      document.querySelectorAll("[data-align-title]").forEach(el=>{const i=+el.getAttribute("data-align-title"); el.oninput=()=>{state.alignmentItems[i].title=el.value; persistCurrentProfile(false);};});
+      document.querySelectorAll("[data-align-items]").forEach(el=>{const i=+el.getAttribute("data-align-items"); el.oninput=()=>{state.alignmentItems[i].items=el.value; persistCurrentProfile(false);};});
+    }
+
+    // ── Totals + Hero ─────────────────────────────────────────────────────────
+    function updateTotalsAndScoring() {
+      const total=state.goals.reduce((s,g)=>s+Number(g.weight||0),0);
+      document.getElementById("totalWeight").textContent=`${total}%`;
+      document.getElementById("totalWeightBar").style.width=`${Math.min(total,100)}%`;
+      const hint=document.getElementById("weightHint");
+      if (total===100){ hint.textContent="All four MBOs total 100% — ready to submit."; hint.className="text-xs text-emerald-700 mt-3"; document.getElementById("totalWeightBar").className="h-2 bg-emerald-500"; }
+      else if (total<100){ hint.textContent=`Under 100% — ${100-total}% unallocated.`; hint.className="text-xs text-orange-700 mt-3"; document.getElementById("totalWeightBar").className="h-2 bg-orange-500"; }
+      else { hint.textContent=`Over 100% by ${total-100}% — reduce weight to reach 100%.`; hint.className="text-xs text-red-700 mt-3"; document.getElementById("totalWeightBar").className="h-2 bg-red-500"; }
+
+      let overall=0;
+      state.goals.forEach(g=>{
+        const pct=achievementToPct(g.fullYear.achievement), w=Number(g.weight||0), ws=(w*pct)/100;
+        overall+=ws;
+        const el=document.getElementById(`goal-${g.num}-score`);
+        if (el) el.textContent=`${ws.toFixed(1)}`;
+      });
+      document.getElementById("overallScore").textContent=`${overall.toFixed(1)} / 100`;
+
+      const sums={OPS:0,ID:0,ONB:0,GOV:0};
+      state.goals.forEach(g=>sums[g.category]=(sums[g.category]||0)+Number(g.weight||0));
+      const hero=document.getElementById("heroAllocations");
+      hero.innerHTML="";
+      Object.entries(sums).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>0).forEach(([cat,val])=>{
+        const label=state.categoryConfig?.[cat]||cat;
+        const base=BASE_CATEGORY[cat]||BASE_CATEGORY.GOV;
+        const bar=base.color==="blue"?"bg-blue-500":base.color==="emerald"?"bg-emerald-500":base.color==="orange"?"bg-orange-500":"bg-slate-500";
+        hero.innerHTML+=`<div>
+          <div class="flex justify-between text-slate-200 mb-1"><span class="font-semibold">${escapeHtml(label)}</span><span class="font-bold">${val}%</span></div>
+          <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-2 ${bar}" style="width:${Math.min(100,val)}%"></div></div>
+        </div>`;
+      });
+      document.getElementById("heroNote").textContent="Finalized split: 50/20/20/10 — pending Kim confirmation.";
+    }
+
+    // ── Export/Import ─────────────────────────────────────────────────────────
+    function exportJSON() {
+      const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download=`MBO_${state.emp.year||"2026"}_${(state.emp.name||"Employee").replaceAll(" ","_")}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      flashAutosave("Exported");
+    }
+    function exportCSV() {
+      const rows=[], header=["EmployeeName","EmployeeTitle","EmployeeNumber","Manager","Division","Country","Year","Deadline",
+        "GoalNum","Category","CategoryLabel","Title","BusinessOutcome","Weight","Action","MeasureOutcome","Timing","PartialAchievement",
+        "Q1Status","Q1Comments","Q2Status","Q2Comments","Q3Status","Q3Comments","Q4Status","Q4Comments",
+        "EndOfYearAchievement","EndOfYearComments","ServiceDeskTool"];
+      rows.push(header.join(","));
+      const tool=getServiceDeskLabel();
+      state.goals.forEach(g=>{
+        const e=state.emp, cl=state.categoryConfig?.[g.category]||g.category;
+        rows.push([e.name,e.title,e.id,e.manager,e.division,e.country,e.year,e.deadline,
+          g.num,g.category,cl,g.title,g.outcome,g.weight,g.action,g.measure,g.timing,g.partial,
+          g.quarters.Q1.status,g.quarters.Q1.comments,g.quarters.Q2.status,g.quarters.Q2.comments,
+          g.quarters.Q3.status,g.quarters.Q3.comments,g.quarters.Q4.status,g.quarters.Q4.comments,
+          g.fullYear.achievement,g.fullYear.comments,tool].map(csvEscape).join(","));
+      });
+      const blob=new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8"});
+      const url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download=`MBO_${state.emp.year||"2026"}_${(state.emp.name||"Employee").replaceAll(" ","_")}.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      flashAutosave("CSV Exported");
+    }
+    function csvEscape(v){ const s=(v??"").toString().replaceAll("\r"," ").replaceAll("\n"," "); return (s.includes(",")||s.includes('"'))?`"${s.replaceAll('"','""')}"`:`${s}`; }
+    function importJSON(file) {
+      const reader=new FileReader();
+      reader.onload=()=>{ try { const p=JSON.parse(reader.result); if (!p.emp||!p.goals) throw 0; state=p; persistCurrentProfile(false); bindAllInputs(); renderGoals(); renderAll(); flashAutosave("Imported"); } catch { alert("Import failed: invalid JSON format."); } };
+      reader.readAsText(file);
+    }
+    function resetAll() { if (!confirm("Reset this profile to defaults?")) return; state=defaultState(); persistCurrentProfile(false); bindAllInputs(); renderGoals(); renderAll(); flashAutosave("Reset"); }
+
+    function renderAll() {
+      bindAllInputs(); renderExecutiveSummary(); renderCascade();
+      renderKpiTargets(); renderRoadmap(); renderAlignmentItems();
+      updateTotalsAndScoring(); lucide.createIcons();
+    }
+
+    // ── Guided Tour ───────────────────────────────────────────────────────────
+    const tourSteps = [
+      {tab:"summary",  title:"Step 1: Executive Summary",      text:"Start here. The three cards show your highest-weighted MBOs. Click any card to see KPIs and timing. The 50/20/20/10 split is reflected in the allocation bars above.",     highlight:"outcomesGrid"},
+      {tab:"worksheet",title:"Step 2: MBO Worksheet",          text:"All 4 finalized MBOs are pre-loaded here with correct weights (50/20/20/10). Review, confirm weights total 100%, then add quarterly comments throughout the year.",           highlight:"goalsContainer"},
+      {tab:"cascade",  title:"Step 3: Cascade Map",            text:"The full evaluation story per MBO: outcome → scope → KPIs → partial thresholds. Each card is collapsible. This is what you'd walk Kim through.",                              highlight:"cascadeContainer"},
+      {tab:"kpis",     title:"Step 4: KPI Targets (Visual)",   text:"% and time targets are auto-detected from your KPI text and rendered as visual bars and chips. Use this during quarterly check-ins to show progress at a glance.",             highlight:"kpiTargetsContainer"},
+      {tab:"jira",     title:"Step 5: Jira Readiness",         text:"Service catalog, SLA tiers, Jira optimization tips, and SLA clock protection rules. Confirm Jira as system of record with Kim, then set up the automation rules listed here.", highlight:"content-jira"},
+    ];
+    let tourIndex=0;
+    function startTour() { state.ui.tourSeen=true; state.ui.tourDismissed=true; persistCurrentProfile(false); tourIndex=0; document.getElementById("tour").classList.remove("hidden"); showTourStep(); }
+    function endTour() { clearHighlights(); document.getElementById("tour").classList.add("hidden"); }
+    function nextTour() { if (tourIndex<tourSteps.length-1) tourIndex++; else { endTour(); return; } showTourStep(); }
+    function prevTour() { if (tourIndex>0) tourIndex--; showTourStep(); }
+    function clearHighlights() { document.querySelectorAll(".tour-highlight").forEach(el=>el.classList.remove("tour-highlight")); }
+    function showTourStep() {
+      clearHighlights();
+      const s=tourSteps[tourIndex];
+      switchTab(s.tab);
+      document.getElementById("tourTitle").textContent=s.title;
+      document.getElementById("tourText").textContent=s.text;
+      document.getElementById("tourProgress").textContent=`${tourIndex+1} / ${tourSteps.length}`;
+      setTimeout(()=>{ const el=document.getElementById(s.highlight); if (el){el.classList.add("tour-highlight"); el.scrollIntoView({behavior:"smooth",block:"center"});} },150);
+      lucide.createIcons();
+    }
+
+    // ── Boot ──────────────────────────────────────────────────────────────────
+    function wireButtons() {
+      document.getElementById("btnSave").onclick=()=>persistCurrentProfile(true);
+      document.getElementById("btnExportJSON").onclick=exportJSON;
+      document.getElementById("btnExportCSV").onclick=exportCSV;
+      document.getElementById("btnReset").onclick=resetAll;
+      document.getElementById("importFile").onchange=(e)=>{ const f=e.target.files?.[0]; if (f) importJSON(f); e.target.value=""; };
+      document.getElementById("btnNewProfile").onclick=newProfile;
+      document.getElementById("btnDuplicateProfile").onclick=duplicateProfile;
+      document.getElementById("btnDeleteProfile").onclick=deleteProfile;
+      document.getElementById("btnTour").onclick=()=>startTour();
+    }
+
+    function boot() { renderProfileSelect(); bindAllInputs(); renderGoals(); wireButtons(); renderAll(); lucide.createIcons(); }
+    boot();
+  </script>
+</body>
+</html>
